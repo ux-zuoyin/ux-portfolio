@@ -485,7 +485,7 @@ function ProjectDetail({ project }) {
       </div>
       <div className="shell detail-media-stack" ref={detailMediaStackRef} style={{ '--detail-media-scale': '75%' }}>
         {(project.detailMedia || [project.image]).map((media, index) => {
-          const isVideo = media.toLowerCase().endsWith('.mp4')
+          const isVideo = media.toLowerCase().match(/\.(mp4|webm|mov)$/) != null
           return <DetailMediaItem
             key={media}
             media={media}

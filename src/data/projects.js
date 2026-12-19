@@ -252,3 +252,15 @@ export const projects = [
     detailSubtitle: '项目详情准备中',
   }),
 ]
+
+import published from './studio.json'
+const preview = document.querySelector('meta[name="studio-projects"]')
+const releases = new Map(Object.entries(published.projects))
+for (const row of JSON.parse(preview?.content || '[]')) releases.set(row.index, row.withdrawn ? null : row)
+for (const [index, row] of releases) {
+  const at = projects.findIndex(project => project.index === index)
+  if (!row) {
+    if (at >= 0) projects.splice(at, 1)
+  } else if (at >= 0) Object.assign(projects[at], row)
+  else projects.unshift(createProjectTemplate(index, row))
+}

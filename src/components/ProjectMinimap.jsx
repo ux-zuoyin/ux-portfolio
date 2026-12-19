@@ -36,7 +36,7 @@ export default function ProjectMinimap({ contentRef, mediaStackRef, projectIndex
         return {
           index,
           media: media[index],
-          isVideo: media[index]?.toLowerCase().endsWith('.mp4'),
+          isVideo: media[index]?.toLowerCase().match(/\.(mp4|webm|mov)$/) != null,
           left: (rect.left - stackRect.left) * scale,
           top: (rect.top - stackRect.top) * scale,
           width: rect.width * scale,

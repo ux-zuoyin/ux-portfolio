@@ -4,6 +4,7 @@ import { AlertCircle, ArrowLeft, ArrowUp, ArrowUpRight, Check, Flame, MessageCir
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './styles.css'
+import './site-metrics.js'
 import BorderGlow from './components/BorderGlow'
 import DotField from './components/DotField'
 import TiltedCard from './components/TiltedCard'
